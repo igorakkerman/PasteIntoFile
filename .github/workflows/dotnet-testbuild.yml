@@ -39,6 +39,11 @@ jobs:
           candle -arch x64 releaseFiles.wxs
           candle -arch x64 PasteIntoFile.wxs
           light -b ../${{steps.build.outputs.path}} releaseFiles.wixobj PasteIntoFile.wixobj -ext WixNetFxExtension -out Installer.msi
+      - name: Upload MSI
+        uses: actions/upload-artifact@v7
+        with:
+          name: PasteIntoFile_installer_x64
+          path: Installer/Installer.msi
 
 
 #  test:
